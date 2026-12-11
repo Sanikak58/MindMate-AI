@@ -74,3 +74,17 @@ MindMate AI is an educational project and is not a medical diagnostic tool. Its 
 ## Author
 
 BTech Final Year Project – AI and Machine Learning
+
+## Screenshots
+
+### Login / Signup
+![Login](screenshots/Login.png)
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### Mental Health Detection
+![Detection](screenshots/Detection.png)
+
+### Insights
+![Insights](screenshots/Insights.png)
