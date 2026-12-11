@@ -1,0 +1,198 @@
+@import "../styles.css";
+
+/* --- MindMate AI Modern UI Enhancements --- */
+
+main, .auth-shell, .auth-page {
+	max-width: 1100px;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+main {
+	padding: 3.5rem clamp(1.5rem, 8vw, 6rem);
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+}
+
+section.card {
+	background: #fff;
+	border-radius: 20px;
+	box-shadow: 0 8px 32px rgba(110, 198, 196, 0.10), 0 1.5px 8px rgba(184, 164, 255, 0.08);
+	padding: 20px;
+	margin-bottom: 2rem;
+	border: none;
+	transition: box-shadow 0.2s, transform 0.2s;
+}
+
+section.card:hover {
+	box-shadow: 0 16px 40px rgba(110, 198, 196, 0.13), 0 2px 12px rgba(184, 164, 255, 0.10);
+	transform: translateY(-2px) scale(1.01);
+}
+
+/* Dashboard/insight grid layout */
+.insight-grid, .dashboard-grid, .testimonials {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 2rem;
+	margin-top: 1.5rem;
+}
+
+.dashboard-grid > .card {
+	margin-bottom: 0;
+}
+
+/* Mood Buttons */
+.mood-btn, .hero-cta .pill.ghost, .mood-btn-selected {
+	font-size: 1.5rem;
+	padding: 1.1rem 2.2rem;
+	border-radius: 999px;
+	background: linear-gradient(120deg, #f3fbf7 60%, #b8a4ff 100%);
+	color: #6ec6c4;
+	border: 2px solid #b8a4ff;
+	margin-bottom: 0.5rem;
+	box-shadow: 0 2px 8px rgba(110, 198, 196, 0.10);
+	transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s, transform 0.2s;
+	min-width: 64px;
+	min-height: 64px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.mood-btn-selected, .mood-btn.selected {
+	background: linear-gradient(120deg, #b8a4ff 60%, #6ec6c4 100%);
+	color: #fff;
+	border: 2.5px solid #6ec6c4;
+	box-shadow: 0 4px 16px rgba(110, 198, 196, 0.18);
+	transform: scale(1.08);
+}
+
+/* Mood color highlights */
+#moodBtnHappy.selected { background: linear-gradient(120deg, #6ec6c4 60%, #b8a4ff 100%); color: #fff; border-color: #6ec6c4; }
+#moodBtnNeutral.selected { background: linear-gradient(120deg, #b8a4ff 60%, #6ec6c4 100%); color: #fff; border-color: #b8a4ff; }
+#moodBtnStress.selected { background: linear-gradient(120deg, #ffb347 60%, #b8a4ff 100%); color: #fff; border-color: #ffb347; }
+#moodBtnSad.selected { background: linear-gradient(120deg, #ffb6c1 60%, #b8a4ff 100%); color: #fff; border-color: #ffb6c1; }
+
+/* Chart area */
+canvas, .chart-container {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	background: rgba(255,255,255,0.92);
+	border-radius: 18px;
+	padding: 1.5rem 0.5rem;
+	box-shadow: 0 2px 12px rgba(110, 198, 196, 0.08);
+}
+
+/* Typography */
+body, html {
+	font-size: 1.13rem;
+	line-height: 1.7;
+	font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+h1, h2, h3, h4, h5 {
+	font-weight: 700;
+	color: #2c3e50;
+	margin-bottom: 0.5rem;
+	letter-spacing: 0.01em;
+}
+h1 { font-size: 2.6rem; }
+h2 { font-size: 2.1rem; }
+h3 { font-size: 1.4rem; }
+
+.lede, .subtle, p {
+	font-size: 1.08rem;
+	color: #5a5a7a;
+	margin-bottom: 0.7rem;
+}
+
+ul, ol {
+	font-size: 1.05rem;
+	margin-bottom: 0.7rem;
+}
+
+/* Buttons */
+.pill, button, .pill.primary, .pill.ghost {
+	border-radius: 999px !important;
+	font-size: 1.13rem;
+	font-weight: 600;
+	padding: 0.95rem 2.1rem;
+	border: none;
+	cursor: pointer;
+	background: linear-gradient(120deg, #6ec6c4 60%, #b8a4ff 100%);
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(110, 198, 196, 0.10);
+	transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.pill.ghost, button.pill.ghost {
+	background: linear-gradient(120deg, #f3fbf7 60%, #b8a4ff 100%);
+	color: #6ec6c4;
+	border: 2px solid #b8a4ff;
+}
+.pill.primary, button.pill.primary {
+	background: linear-gradient(120deg, #6ec6c4 60%, #b8a4ff 100%);
+	color: #fff;
+	border: 2px solid #6ec6c4;
+}
+.pill:hover, button:hover, .pill.primary:hover, .pill.ghost:hover {
+	background: linear-gradient(120deg, #b8a4ff 60%, #6ec6c4 100%);
+	color: #fff;
+	box-shadow: 0 6px 18px rgba(110, 198, 196, 0.18);
+	transform: translateY(-2px) scale(1.04);
+}
+
+/* Responsive grid for dashboard */
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 2rem;
+}
+
+/* Responsive fixes */
+@media (max-width: 900px) {
+	main, .auth-shell, .auth-page {
+		padding: 2rem 1rem;
+	}
+	.dashboard-grid, .insight-grid, .testimonials {
+		grid-template-columns: 1fr;
+		gap: 1.2rem;
+	}
+	section.card {
+		padding: 1.1rem;
+	}
+}
+
+@media (max-width: 600px) {
+	h1 { font-size: 2rem; }
+	h2 { font-size: 1.3rem; }
+	h3 { font-size: 1.1rem; }
+	.pill, button, .pill.primary, .pill.ghost {
+		font-size: 1rem;
+		padding: 0.7rem 1.2rem;
+	}
+	.mood-btn, .mood-btn-selected {
+		font-size: 1.1rem;
+		min-width: 48px;
+		min-height: 48px;
+		padding: 0.7rem 1.1rem;
+	}
+}
+
+/* Remove dull/grey-heavy colors */
+:root {
+	--bg: #f7faff;
+	--panel: #fff;
+	--panel-soft: #f3fbf7;
+	--primary: #6ec6c4;
+	--primary-accent: #b8a4ff;
+	--text: #2c3e50;
+	--muted: #7a7a9a;
+	--border: #e0e6f7;
+	--positive: #41b883;
+	--warning: #ffb347;
+	--negative: #ffb6c1;
+	--shadow: 0 12px 28px rgba(110, 198, 196, 0.10);
+	--shadow-soft: 0 8px 18px rgba(184, 164, 255, 0.08);
+	--radius-lg: 20px;
+	--radius-md: 16px;
+}

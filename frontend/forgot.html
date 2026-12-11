@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | Forgot Password</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-layout">
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">MM</div>
+            <div>
+                <p class="brand-title">MindMate AI</p>
+                <p class="brand-tagline">Mental Health Detection System</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html#mission">Mission</a>
+            <a href="index.html#insights">Insights</a>
+            <a href="index.html#pipeline">Pipeline</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+        </nav>
+        <a class="pill ghost" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="auth-shell">
+        <section class="auth-card">
+            <div class="auth-copy">
+                <p class="eyebrow">Reset Password</p>
+                <h1>Forgot your password?</h1>
+                <p>Enter your account email and a new password. This simple demo updates the local account store.</p>
+            </div>
+            <form id="forgot-form" class="form-card">
+                <label>Email address
+                    <input type="email" name="forgot-email" placeholder="you@organization.com" required>
+                </label>
+                <label>New password
+                    <input type="password" name="forgot-password" placeholder="New password" required minlength="8">
+                </label>
+                <label>Confirm password
+                    <input type="password" name="forgot-password-confirm" placeholder="Confirm password" required minlength="8">
+                </label>
+
+                <button type="submit" class="pill primary full">Reset password</button>
+                <a class="pill ghost full auth-link" href="login.html">Back to Login</a>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p class="brand-title">MindMate AI</p>
+            <p>Social signal detection for proactive mental health care.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Security</a>
+            <a href="#">Ethics</a>
+            <a href="#">Support</a>
+        </div>
+        <p class="copyright">© <span id="year"></span> MindMate AI. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | AI Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="brand">
+        <div class="logo">MM</div>
+        <p class="brand-title">MindMate AI</p>
+    </div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="detect.html">Detect</a>
+        <a href="insights.html">Insights</a>
+        <a href="support.html">Support</a>
+    </nav>
+</header>
+
+<main class="dashboard-grid">
+    <section class="card">
+        <h2>AI Mental Health Detection</h2>
+        <textarea id="inputText" placeholder="Enter text here..." style="width:100%; height:120px;"></textarea>
+        <br><br>
+        <label for="jsonFileInput">Upload JSON file (optional)</label>
+        <input id="jsonFileInput" type="file" accept=".json,application/json">
+        <p class="subtle" style="text-align:left; margin: 0.75rem 0 0;">
+            This system analyzes <b>user-provided</b> data such as text or uploaded activity.
+            To use your data, download your activity data from platforms and upload here.
+        </p>
+        <br><br>
+        <button class="pill primary" onclick="analyze()">Analyze</button>
+        <div id="resultCard" class="result-card" style="display:none;">
+            <div class="loading-row" id="loadingRow" style="display:none;">
+                <span class="spinner"></span>
+                <span>Analyzing your input...</span>
+            </div>
+            <p id="result" style="margin: 0;"></p>
+            <div id="whatYouCanDo" style="margin-top: 0.75rem; display:none;">
+                <p style="margin: 0 0 0.4rem;"><b>What you can do:</b></p>
+                <ul style="margin: 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.7;">
+                    <li id="action1">✔ Take deep breaths</li>
+                    <li id="action2">✔ Talk to someone</li>
+                    <li id="action3">✔ Try relaxation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Analyze a Connected Account</h3>
+        <p class="subtle" style="text-align:left; margin: 0 0 1rem;">
+            Fetch recent public activity from Reddit or X and let MindMate score the emotional tone.
+            Reddit works with public activity by default, but may rate-limit anonymous requests. X requires a bearer token or app token.
+        </p>
+        <label for="socialPlatform">Platform</label>
+        <select id="socialPlatform" style="width:100%; margin-top:0.35rem; padding:0.8rem; border-radius:14px; border:1px solid rgba(0,0,0,0.08);">
+            <option value="reddit">Reddit</option>
+            <option value="x">X / Twitter</option>
+        </select>
+        <br><br>
+        <label for="socialHandle">Reddit username / subreddit or X handle</label>
+        <input id="socialHandle" type="text" placeholder="e.g. reddituser, r/Emotions, or @somehandle" style="width:100%; margin-top:0.35rem; padding:0.8rem; border-radius:14px; border:1px solid rgba(0,0,0,0.08);">
+        <br><br>
+        <label for="socialToken">Reddit OAuth / X Bearer Token (optional for Reddit)</label>
+        <input id="socialToken" type="password" placeholder="Paste a token if Reddit is rate-limiting anonymous requests" style="width:100%; margin-top:0.35rem; padding:0.8rem; border-radius:14px; border:1px solid rgba(0,0,0,0.08);">
+        <br><br>
+        <!-- <label for="socialLimit">Items to fetch</label>
+        <input id="socialLimit" type="number" min="1" max="100" value="20" style="width:100%; margin-top:0.35rem; padding:0.8rem; border-radius:14px; border:1px solid rgba(0,0,0,0.08);">
+        <br><br> -->
+        <button class="pill ghost" type="button" onclick="analyzeSocialAccount()">Fetch account mood</button>
+        <p id="socialStatus" class="subtle" style="text-align:left; margin: 0.85rem 0 0;"></p>
+    </section>
+
+    <section class="card">
+        <h3>How it works</h3>
+        <ol style="margin: 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.7;">
+            <li>Enter text or upload your data</li>
+            <li>AI analyzes patterns in the text</li>
+            <li>Or connect Reddit/X and analyze recent posts</li>
+        </ol>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

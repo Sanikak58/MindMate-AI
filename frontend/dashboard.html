@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="brand">
+        <div class="logo">MM</div>
+        <p class="brand-title">MindMate AI</p>
+    </div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="detect.html">Detect</a>
+        <a href="insights.html">Insights</a>
+        <a href="support.html">Support</a>
+        <a href="#userInfoSection">User Info</a>
+    </nav>
+</header>
+
+<main class="dashboard-grid">
+    <section class="card">
+        <h2>Your Mood Today</h2>
+        <ul>
+            <li>Message: <strong id="summaryStatus">--</strong></li>
+            <li>Confidence: <strong id="summaryConfidence">--</strong></li>
+            <li>Support level: <strong id="summaryRisk">--</strong></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h3>Your Week at a Glance</h3>
+        <canvas id="dashboardMoodChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+        <h3>Recent Feelings (Distribution)</h3>
+        <canvas id="dashboardSentimentChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+        <h3>Quick Actions</h3>
+        <div class="hero-cta" style="margin-top: 0.75rem;">
+            <a href="detect.html" class="pill primary">Start Analysis</a>
+            <button class="pill ghost" type="button" onclick="scrollToMood()">Track Mood</button>
+            <button class="pill ghost" type="button" onclick="openChat()">Talk to Chatbot</button>
+            <button class="pill ghost" type="button" onclick="scrollToUserInfo()">User Info</button>
+        </div>
+        <br>
+        <h3 style="margin:0;">Gentle Insights</h3>
+        <div class="insight-grid">
+            <article>
+                <h3>How it’s trending</h3>
+                <p id="insightSentiment">Stable</p>
+            </article>
+            <article>
+                <h3>Your routine</h3>
+                <p id="insightActivity">Normal</p>
+            </article>
+            <article>
+                <h3>Rest & sleep</h3>
+                <p id="insightSleep">Healthy</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Check-in</h2>
+        <p id="statusLine">When you're ready, you can run a gentle analysis of your text.</p>
+        <a href="detect.html" class="pill primary">Start Analysis</a>
+    </section>
+
+    <section class="card">
+        <h3>Your Latest Result</h3>
+        <ul>
+            <li>What we detected: <strong id="statusValue">--</strong></li>
+            <li>Confidence: <strong id="confidenceValue">--</strong></li>
+            <li>Support level: <strong id="riskValue">--</strong></li>
+            <li>Last Updated: <strong id="updatedValue">--</strong></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h3>Support Suggestion</h3>
+        <p id="recommendationValue">Run an analysis to receive personalized guidance.</p>
+    </section>
+
+    <section class="card">
+        <h3>Daily Quote</h3>
+        <p id="dailyQuote">You are stronger than you think.</p>
+    </section>
+
+    <section class="card" id="userInfoSection">
+        <h3>User Info</h3>
+        <ul>
+            <li>Name: <strong id="userInfoName">--</strong></li>
+            <li>Email: <strong id="userInfoEmail">--</strong></li>
+            <li>Role: <strong id="userInfoRole">--</strong></li>
+        </ul>
+        <div class="hero-cta" style="margin-top: 0.9rem;">
+            <button class="pill ghost" id="logoutBtn" type="button">Logout</button>
+            <button class="pill ghost" id="deleteAccountBtn" type="button">Delete Account</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3 id="moodTrackerSection">Mood Tracker (Daily)</h3>
+        <p class="subtle" style="text-align:left; margin: 0;">Select your mood:</p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.75rem;">
+            <button class="mood-btn" id="moodBtnHappy" type="button">😊</button>
+            <button class="mood-btn" id="moodBtnNeutral" type="button">😐</button>
+            <button class="mood-btn" id="moodBtnStress" type="button">😟</button>
+            <button class="mood-btn" id="moodBtnSad" type="button">😔</button>
+        </div>
+        <br><br>
+        <button class="pill primary" id="saveMoodBtn" type="button">Save Mood</button>
+        <p id="moodStatus"></p>
+        <canvas id="moodTrackerChart" height="110" style="margin-top: 1rem;"></canvas>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+<script>
+    function scrollToMood() {
+        const el = document.getElementById("moodTrackerSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function openChat() {
+        const w = document.getElementById("mmChatWidget");
+        if (w) w.classList.add("open");
+    }
+    function scrollToUserInfo() {
+        const el = document.getElementById("userInfoSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+</script>
+</body>
+</html>

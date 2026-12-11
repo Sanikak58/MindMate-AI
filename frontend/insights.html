@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | Insights</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="brand">
+        <div class="logo">MM</div>
+        <p class="brand-title">MindMate AI</p>
+    </div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="detect.html">Detect</a>
+        <a href="insights.html">Insights</a>
+        <a href="support.html">Support</a>
+    </nav>
+</header>
+
+<main class="insight-grid">
+    <section class="card">
+        <h2>Insights & Reports</h2>
+        <p id="trendSummary">Weekly Mood: Moderate</p>
+        <p id="riskTrend">Risk Trend: Stable</p>
+        <canvas id="weeklyChart" height="120"></canvas>
+        <p id="insightsExplanation" class="lede" style="margin: 1rem 0 0;">
+            This weekly view summarizes your recent mood trend and helps you understand changes over time in a calm,
+            supportive way. Use it as a wellbeing check-in, not a medical diagnosis.
+        </p>
+    </section>
+
+    <section class="card">
+        <h3>Model Info</h3>
+        <p>Algorithm: TF-IDF + Logistic Regression</p>
+        <p>Accuracy: <span id="accuracyValue">Loading...</span></p>
+        <p>Weekly Analysis: <span id="weeklyAnalysis">Collecting trend...</span></p>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

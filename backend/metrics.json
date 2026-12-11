@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.25,
+  "labels": [
+    "Anxiety",
+    "Depression",
+    "Normal",
+    "Stress"
+  ],
+  "samples": 32
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-layout">
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">MM</div>
+            <div>
+                <p class="brand-title">MindMate AI</p>
+                <p class="brand-tagline">Mental Health Detection System</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html#mission">Mission</a>
+            <a href="index.html#insights">Insights</a>
+            <a href="index.html#pipeline">Pipeline</a>
+            <a class="active-link" href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+        </nav>
+        <a class="pill ghost" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="auth-shell">
+        <section class="auth-card">
+            <div class="auth-copy">
+                <p class="eyebrow">Secure Access</p>
+                <h1>Log in to your MindMate AI workspace</h1>
+                <p>
+                    Continue monitoring user wellbeing signals, review alerts, and collaborate with your care team.
+                    Two-factor authentication and session monitoring keep every login safe.
+                </p>
+                <ul class="benefits">
+                    <li>Real-time mental health indicators</li>
+                    <li>Care plans, notes, and triage queue</li>
+                    <li>Compliance-ready exports</li>
+                </ul>
+            </div>
+            <form id="login-form" class="form-card">
+                <h1>Welcome back 💙</h1>
+                <label>Email address
+                    <input type="email" name="login-email" placeholder="you@organization.com" required>
+                </label>
+                <label>Password
+                    <input type="password" name="login-password" placeholder="••••••••" required minlength="8">
+                </label>
+                <div class="form-footer">
+                    <label class="remember">
+                        <input type="checkbox" name="remember" checked>
+                        <span>Keep me signed in</span>
+                    </label>
+                    <a href="forgot.html" id="forgotLink">Forgot password?</a>
+                </div>
+                <button type="submit" class="pill primary full">Login</button>
+                <a class="pill ghost full auth-link" href="signup.html">Create an account</a>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p class="brand-title">MindMate AI</p>
+            <p>Social signal detection for proactive mental health care.</p>
+        </div>
+        <div class="footer-links">
+            <a href="consent.html">Security</a>
+            <a href="consent.html">Ethics</a>
+            <a href="support.html">Support</a>
+        </div>
+        <p class="copyright">© <span id="year"></span> MindMate AI. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

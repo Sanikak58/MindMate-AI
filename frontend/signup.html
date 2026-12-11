@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>MindMate AI | Signup</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-layout">
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">MM</div>
+            <div>
+                <p class="brand-title">MindMate AI</p>
+                <p class="brand-tagline">Mental Health Detection System</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html#mission">Mission</a>
+            <a href="index.html#insights">Insights</a>
+            <a href="index.html#pipeline">Pipeline</a>
+            <a href="login.html">Login</a>
+            <a class="active-link" href="signup.html">Signup</a>
+        </nav>
+        <a class="pill ghost" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="auth-shell">
+        <section class="auth-card">
+            <div class="auth-copy">
+                <p class="eyebrow">Create Workspace</p>
+                <h1>Set up MindMate AI for your organization</h1>
+                <p>
+                    Invite clinicians, wellbeing leads, and researchers to collaborate on one secure platform.
+                    We verify every signup to ensure data ethics and confidentiality.
+                </p>
+                <ul class="benefits">
+                    <li>Connect Instagram, X, Reddit, YouTube, and more</li>
+                    <li>Explainable AI-driven risk alerts</li>
+                    <li>Consent logging and privacy controls</li>
+                </ul>
+            </div>
+            <form id="signup-form" class="form-card">
+                <h2>Create your account</h2>
+                <label>Full Name
+                    <input type="text" name="full-name" placeholder="Alex Parker" required>
+                </label>
+                <label>Organization Email
+                    <input type="email" name="signup-email" placeholder="alex@mindcare.org" required>
+                </label>
+                <label>Role
+                    <select name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="user">User</option>
+                        <option value="care_provider">Care Provider</option>
+                    </select>
+                </label>
+                <label>Password
+                    <input type="password" name="signup-password" placeholder="Create a strong password" required minlength="8">
+                </label>
+                <button type="submit" class="pill primary full">Create account</button>
+                <p class="subtle">
+                    Already registered?
+                    <a href="login.html">Log in</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p class="brand-title">MindMate AI</p>
+            <p>Social signal detection for proactive mental health care.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Security</a>
+            <a href="#">Ethics</a>
+            <a href="#">Support</a>
+        </div>
+        <p class="copyright">© <span id="year"></span> MindMate AI. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
